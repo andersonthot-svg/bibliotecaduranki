@@ -1,0 +1,47 @@
+BIBLIOTECA DURANKI
+Criado por Francisco Anderson Ferreira Mendes
+E-mail: andersonthot@gmail.com | Celular: (85) 98962-5841
+
+BIBLIOTECA DURANKI
+==================
+Para gerar o executavel (uma vez, no Windows):
+1. Instale o Python 3.9+ (python.org), marcando "Add Python to PATH".
+2. De dois cliques em gerar_exe.bat.
+3. O arquivo dist\BibliotecaDuranki.exe sera criado.
+
+Uso:
+- Abra o BibliotecaDuranki.exe: o navegador abre o site em http://127.0.0.1:8765/
+- "Adicionar livro": envia o PDF, salva no banco e abre o livro em nova janela, com leitura em folheio.
+- Os PDFs ficam na pasta "livro" ao lado do .exe.
+
+Integracao com o Google Drive:
+- Instale o "Google Drive para computador" e abra o config.json (criado ao lado do .exe).
+- Em "pasta_livros", coloque o caminho da sua pasta "livro" do Drive, por exemplo:
+    "pasta_livros": "G:\\Meu Drive\\livro"
+- Clique em "Sincronizar pasta" para cadastrar os PDFs que ja estao la.
+
+Observacao: o leitor em folheio carrega as bibliotecas pdf.js e page-flip pela internet.
+
+Sem Python no seu computador? Gere o .exe na nuvem (GitHub Actions):
+1. Crie um repositorio no GitHub e envie o conteudo desta pasta (inclusive .github).
+2. Aba "Actions" > "Gerar BibliotecaDuranki.exe" > "Run workflow".
+3. Ao terminar, baixe BibliotecaDuranki-exe em "Artifacts".
+
+INSTALADOR PARA O PC (Setup .exe)
+=================================
+No Windows: instale o Python e o Inno Setup (jrsoftware.org/isdl.php) e de dois cliques em gerar_instalador.bat.
+Resultado: instalador\Instalar_BibliotecaDuranki.exe (instala sem pedir administrador, cria atalhos no Menu Iniciar e na Area de Trabalho).
+Seus livros e o banco ficam na pasta de instalacao (%LocalAppData%\Programs\BibliotecaDuranki) e nao sao apagados ao desinstalar.
+Na nuvem (GitHub Actions): o workflow gera tambem o Instalar_BibliotecaDuranki.exe em "Artifacts".
+
+LINUX (Ubuntu/Debian): use o pacote .deb ou o .tar.gz que acompanham esta entrega (veja LEIA-ME-LINUX.txt).
+Tambem funciona direto: python3 app.py  (qualquer sistema com Python 3.8+).
+
+MARCA-TEXTO E AUDIOBOOK (leitor)
+================================
+- Botao ✏️: arraste sobre o texto para marcar (4 cores); "Apagar" remove ao clicar na marcacao. 📑 lista, exporta (.txt) e marca automaticamente o que o narrador ler.
+- Botao 🎧 (so nas versoes de computador): gera o audiobook do PDF em MP4 (video com a capa), MP3 ou WAV.
+  Windows: usa a voz do proprio Windows (instale a voz pt-BR em Configuracoes > Hora e idioma > Fala).
+           Para MP3/MP4 instale o ffmpeg:  winget install Gyan.FFmpeg   (ou coloque o ffmpeg.exe na pasta do programa).
+  Linux:   sudo apt install espeak-ng ffmpeg
+- Os arquivos gerados ficam na pasta "audiobooks" dentro da pasta de dados do programa.
